@@ -1,0 +1,25 @@
+volumes:
+  - name: cache-volume
+    emptyDir: {}
+volumeMounts:
+  - name: cache-volume
+    mountPath: /cache
+
+    containers:
+            - name: synergychat-crawler-1
+              image: docker.io/bootdotdev/synergychat-crawler:latest
+              volumeMounts:
+                - name: cache-volume
+                  mountPath: /cache
+
+            - name: synergychat-crawler-2
+              image: docker.io/bootdotdev/synergychat-crawler:latest
+              volumeMounts:
+                - name: cache-volume
+                  mountPath: /cache
+
+            - name: synergychat-crawler-3
+              image: docker.io/bootdotdev/synergychat-crawler:latest
+              volumeMounts:
+                - name: cache-volume
+                  mountPath: /cache
